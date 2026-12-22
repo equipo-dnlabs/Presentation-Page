@@ -16,6 +16,11 @@
   --on-night-soft: #a3b8d1;
   --gold: #e8b84b;
 
+  /* Holiday accents: the Santa hat red, pine green and warm cream from the seasonal logo. */
+  --noel-red: #c62828;
+  --noel-green: #7fe0a8;
+  --noel-cream: #fff4d6;
+
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-text: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
@@ -76,7 +81,12 @@ ul, ol { padding: 0; list-style: none; }
 
 .paper { background: var(--paper); color: var(--ink); }
 .sun { background: var(--sun); color: var(--ink); }
-.night { background: var(--night); color: var(--on-night); }
+.night {
+  background-color: var(--night);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='none' stroke='%23f2ede3' stroke-width='1.6' stroke-linecap='round' opacity='.26'%3E%3Cpath d='M54%2072H86M62%2058.14L78%2085.86M78%2058.14L62%2085.86M82.48%2076.43L79.92%2072M82.48%2067.57L79.92%2072M72.4%2085.02L74.96%2080.59M80.08%2080.59L74.96%2080.59M59.92%2080.59L65.04%2080.59M67.6%2085.02L65.04%2080.59M57.52%2067.57L60.08%2072M57.52%2076.43L60.08%2072M67.6%2058.98L65.04%2063.41M59.92%2063.41L65.04%2063.41M72.4%2058.98L74.96%2063.41M80.08%2063.41L74.96%2063.41M200%20192H220M205%20200.66L215%20183.34M205%20183.34L215%20200.66'/%3E%3C/g%3E%3Cg fill='%23f2ede3' opacity='.34'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='250' cy='96' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='250' cy='244' r='2'/%3E%3Ccircle cx='24' cy='36' r='1.5'/%3E%3Ccircle cx='70' cy='72' r='2.2'/%3E%3Ccircle cx='210' cy='192' r='1.6'/%3E%3C/g%3E%3Cg fill='%23e8b84b' opacity='.55'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
+  color: var(--on-night);
+}
 
 .statement {
   font-size: clamp(1.75rem, 2.9vw, 2.55rem);
@@ -117,6 +127,18 @@ ul, ol { padding: 0; list-style: none; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+.preloader-inner {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.preloader-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sun);
 }
 .preloader-logo {
   width: clamp(64px, 12vw, 120px);
@@ -269,6 +291,36 @@ ul, ol { padding: 0; list-style: none; }
 
 .hero-day {
   position: relative;
+  z-index: 1;
+}
+
+/* String of warm lights under the header: the first Christmas detail of the hero. */
+.hero-lights {
+  position: absolute;
+  top: var(--header-h);
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 78px;
+  pointer-events: none;
+}
+.hero-lights svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lights-wire {
+  fill: none;
+  stroke: rgba(255, 248, 230, 0.62);
+  stroke-width: 1.4;
+}
+.bulb-halo {
+  animation: bulb-glow 3.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.55s);
+}
+@keyframes bulb-glow {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
 }
 
 .hero-day .hero-stars,
@@ -284,7 +336,13 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 .hero-day .hero-stars {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M24 10 L28.5 24 L42 28.5 L28.5 33 L24 47 L19.5 33 L6 28.5 L19.5 24 Z' fill='%2300488f' opacity='.55'/%3E%3Ccircle cx='128' cy='44' r='2.4' fill='%2300488f' opacity='.5'/%3E%3Cpath d='M132 118 L135 126 L143 129 L135 132 L132 140 L129 132 L121 129 L129 126 Z' fill='%23003167' opacity='.4'/%3E%3Ccircle cx='66' cy='146' r='1.8' fill='%23003167' opacity='.52'/%3E%3Ccircle cx='158' cy='86' r='1.4' fill='%2300488f' opacity='.38'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='none' stroke='%2300488f' stroke-width='1.6' stroke-linecap='round' opacity='.26'%3E%3Cpath d='M54%2072H86M62%2058.14L78%2085.86M78%2058.14L62%2085.86M82.48%2076.43L79.92%2072M82.48%2067.57L79.92%2072M72.4%2085.02L74.96%2080.59M80.08%2080.59L74.96%2080.59M59.92%2080.59L65.04%2080.59M67.6%2085.02L65.04%2080.59M57.52%2067.57L60.08%2072M57.52%2076.43L60.08%2072M67.6%2058.98L65.04%2063.41M59.92%2063.41L65.04%2063.41M72.4%2058.98L74.96%2063.41M80.08%2063.41L74.96%2063.41M200%20192H220M205%20200.66L215%20183.34M205%20183.34L215%20200.66'/%3E%3C/g%3E%3Cg fill='%2300488f' opacity='.34'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='250' cy='96' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='250' cy='244' r='2'/%3E%3Ccircle cx='24' cy='36' r='1.5'/%3E%3Ccircle cx='70' cy='72' r='2.2'/%3E%3Ccircle cx='210' cy='192' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
+  animation: stars-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes stars-breathe {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
 }
 
 .hero-night {
@@ -301,14 +359,34 @@ ul, ol { padding: 0; list-style: none; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M24 10 L28.5 24 L42 28.5 L28.5 33 L24 47 L19.5 33 L6 28.5 L19.5 24 Z' fill='%23e8b84b' opacity='.5'/%3E%3Ccircle cx='128' cy='44' r='2.4' fill='%23f2ede3' opacity='.45'/%3E%3Cpath d='M132 118 L135 126 L143 129 L135 132 L132 140 L129 132 L121 129 L129 126 Z' fill='%23f2ede3' opacity='.38'/%3E%3Ccircle cx='66' cy='146' r='1.8' fill='%23e8b84b' opacity='.55'/%3E%3Ccircle cx='158' cy='86' r='1.4' fill='%23f2ede3' opacity='.3'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='none' stroke='%23f2ede3' stroke-width='1.6' stroke-linecap='round' opacity='.26'%3E%3Cpath d='M54%2072H86M62%2058.14L78%2085.86M78%2058.14L62%2085.86M82.48%2076.43L79.92%2072M82.48%2067.57L79.92%2072M72.4%2085.02L74.96%2080.59M80.08%2080.59L74.96%2080.59M59.92%2080.59L65.04%2080.59M67.6%2085.02L65.04%2080.59M57.52%2067.57L60.08%2072M57.52%2076.43L60.08%2072M67.6%2058.98L65.04%2063.41M59.92%2063.41L65.04%2063.41M72.4%2058.98L74.96%2063.41M80.08%2063.41L74.96%2063.41M200%20192H220M205%20200.66L215%20183.34M205%20183.34L215%20200.66'/%3E%3C/g%3E%3Cg fill='%23f2ede3' opacity='.34'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='250' cy='96' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='250' cy='244' r='2'/%3E%3Ccircle cx='24' cy='36' r='1.5'/%3E%3Ccircle cx='70' cy='72' r='2.2'/%3E%3Ccircle cx='210' cy='192' r='1.6'/%3E%3C/g%3E%3Cg fill='%23e8b84b' opacity='.55'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
   pointer-events: none;
+}
+.hero-night::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(74%, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 107, 0.3) 0%, rgba(255, 196, 107, 0.1) 44%, rgba(255, 196, 107, 0) 70%);
+  pointer-events: none;
+  animation: hero-halo 7s ease-in-out infinite alternate;
+}
+@keyframes hero-halo {
+  from { opacity: 0.65; scale: 0.94; }
+  to { opacity: 1; scale: 1.05; }
 }
 
 .hero-mark {
+  position: relative;
+  z-index: 1;
   width: clamp(150px, 18vw, 230px);
   height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.32));
   animation: rise 1.4s var(--ease) both;
 }
 
@@ -327,12 +405,33 @@ ul, ol { padding: 0; list-style: none; }
 .hero-day-inner > * { grid-column: 1; }
 
 .hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(16, 36, 58, 0.74);
   margin-bottom: 20px;
+}
+.kicker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  background: var(--noel-red);
+  color: #fff6e8;
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  line-height: 1;
+}
+.kicker-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  flex: none;
 }
 
 .hero-title {
@@ -930,7 +1029,7 @@ ul, ol { padding: 0; list-style: none; }
   font: inherit;
   font-size: 1.0625rem;
   color: var(--on-night);
-  background: rgba(242, 237, 227, 0.07);
+  background: #113e70;
   border: 1px solid rgba(242, 237, 227, 0.22);
   border-radius: 0;
   transition: border-color 0.2s, background-color 0.2s;
@@ -943,7 +1042,7 @@ ul, ol { padding: 0; list-style: none; }
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  background: rgba(242, 237, 227, 0.11);
+  background: #1b4675;
   border-color: var(--sun);
 }
 .field input:focus-visible,
@@ -961,8 +1060,29 @@ ul, ol { padding: 0; list-style: none; }
 
 .footer {
   padding-block: clamp(56px, 7vw, 90px) 32px;
-  background: var(--night-deep);
+  background-color: var(--night-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cg fill='none' stroke='%23f2ede3' stroke-width='1.6' stroke-linecap='round' opacity='.26'%3E%3Cpath d='M54%2072H86M62%2058.14L78%2085.86M78%2058.14L62%2085.86M82.48%2076.43L79.92%2072M82.48%2067.57L79.92%2072M72.4%2085.02L74.96%2080.59M80.08%2080.59L74.96%2080.59M59.92%2080.59L65.04%2080.59M67.6%2085.02L65.04%2080.59M57.52%2067.57L60.08%2072M57.52%2076.43L60.08%2072M67.6%2058.98L65.04%2063.41M59.92%2063.41L65.04%2063.41M72.4%2058.98L74.96%2063.41M80.08%2063.41L74.96%2063.41M200%20192H220M205%20200.66L215%20183.34M205%20183.34L215%20200.66'/%3E%3C/g%3E%3Cg fill='%23f2ede3' opacity='.34'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='250' cy='96' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='250' cy='244' r='2'/%3E%3Ccircle cx='24' cy='36' r='1.5'/%3E%3Ccircle cx='70' cy='72' r='2.2'/%3E%3Ccircle cx='210' cy='192' r='1.6'/%3E%3C/g%3E%3Cg fill='%23e8b84b' opacity='.55'%3E%3Ccircle cx='200' cy='52' r='1.8'/%3E%3Ccircle cx='40' cy='196' r='1.4'/%3E%3Ccircle cx='130' cy='214' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
   color: var(--on-night);
+}
+
+.footer-wish {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(26px, 3.4vw, 48px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--noel-cream);
+}
+.footer-wish svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: var(--sun);
 }
 
 .footer-mark {
@@ -1123,6 +1243,28 @@ ul, ol { padding: 0; list-style: none; }
   .footer-base { flex-direction: column; }
 }
 
+/* ---------- snow ---------- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-lights {
+    top: calc(var(--header-h) - 6px);
+    height: 58px;
+  }
+}
+
+@media (max-width: 620px) {
+  .footer-wish { flex-wrap: wrap; gap: 8px 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
@@ -1130,5 +1272,9 @@ ul, ol { padding: 0; list-style: none; }
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  .snow { display: none; }
   .hero-mark { animation: none; }
+  .bulb-halo,
+  .hero-night::after,
+  .hero-day .hero-stars { animation: none !important; }
 }

@@ -2,6 +2,140 @@
 (function () {
   "use strict";
 
+  /* ---------------- snowfall (holiday) ---------------- */
+  var snowCanvas = document.getElementById("snow");
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  if (snowCanvas && snowCanvas.getContext && !reduceMotion.matches) {
+    var snowCtx = snowCanvas.getContext("2d");
+    var snowFlakes = [];
+    var snowWidth = 0;
+    var snowHeight = 0;
+    var snowLast = 0;
+    var snowFrame = 0;
+    var snowTints = ["255,255,255", "255,246,224", "236,244,255"];
+    var crystalPath = null;
+
+    if (typeof Path2D !== "undefined") {
+      crystalPath = new Path2D();
+      for (var arm = 0; arm < 6; arm += 1) {
+        var angle = (Math.PI / 3) * arm;
+        var ux = Math.cos(angle);
+        var uy = Math.sin(angle);
+        crystalPath.moveTo(0, 0);
+        crystalPath.lineTo(ux, uy);
+        crystalPath.moveTo(ux * 0.58, uy * 0.58);
+        crystalPath.lineTo(ux * 0.58 + Math.cos(angle + Math.PI / 3) * 0.34, uy * 0.58 + Math.sin(angle + Math.PI / 3) * 0.34);
+        crystalPath.moveTo(ux * 0.58, uy * 0.58);
+        crystalPath.lineTo(ux * 0.58 + Math.cos(angle - Math.PI / 3) * 0.34, uy * 0.58 + Math.sin(angle - Math.PI / 3) * 0.34);
+      }
+    }
+
+    var makeFlake = function (anywhere) {
+      var crystal = crystalPath && Math.random() < 0.16;
+      var r = crystal ? 1.5 + Math.random() * 1.1 : 0.9 + Math.random() * 2.1;
+      var depth = (r - 0.9) / 2.2;
+      return {
+        x: Math.random() * snowWidth,
+        y: anywhere ? Math.random() * snowHeight : -r * 3 - Math.random() * 40,
+        r: r,
+        speed: 18 + depth * 44 + Math.random() * 14,
+        drift: 8 + Math.random() * 20,
+        driftSpeed: 0.4 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.38 + depth * 0.42 + Math.random() * 0.14,
+        crystal: crystal,
+        rot: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 1.2,
+        tint: snowTints[(Math.random() * snowTints.length) | 0]
+      };
+    };
+
+    var sizeSnow = function () {
+      snowWidth = window.innerWidth;
+      snowHeight = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowCanvas.width = Math.round(snowWidth * dpr);
+      snowCanvas.height = Math.round(snowHeight * dpr);
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var target = Math.max(44, Math.min(150, Math.round((snowWidth * snowHeight) / 13000)));
+      while (snowFlakes.length < target) snowFlakes.push(makeFlake(true));
+      if (snowFlakes.length > target) snowFlakes.length = target;
+    };
+
+    var drawSnow = function (time) {
+      var dt = snowLast ? Math.min((time - snowLast) / 1000, 0.05) : 0.016;
+      snowLast = time;
+      snowCtx.clearRect(0, 0, snowWidth, snowHeight);
+
+      var wind = Math.sin(time * 0.00013) * 14;
+
+      for (var i = 0; i < snowFlakes.length; i += 1) {
+        var f = snowFlakes[i];
+        f.y += f.speed * dt;
+        f.x += (Math.sin(time * 0.001 * f.driftSpeed + f.phase) * f.drift + wind * (0.4 + f.r / 4)) * dt;
+        f.rot += f.spin * dt;
+
+        if (f.y > snowHeight + f.r * 3) {
+          f.y = -f.r * 3 - Math.random() * 30;
+          f.x = Math.random() * snowWidth;
+        }
+        if (f.x < -f.r * 4) f.x = snowWidth + f.r * 3;
+        else if (f.x > snowWidth + f.r * 4) f.x = -f.r * 3;
+
+        snowCtx.globalAlpha = f.alpha;
+
+        if (f.crystal) {
+          snowCtx.save();
+          snowCtx.translate(f.x, f.y);
+          snowCtx.rotate(f.rot);
+          snowCtx.scale(f.r * 1.9, f.r * 1.9);
+          snowCtx.strokeStyle = "rgb(" + f.tint + ")";
+          snowCtx.lineWidth = 0.085;
+          snowCtx.lineCap = "round";
+          snowCtx.stroke(crystalPath);
+          snowCtx.restore();
+        } else {
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = "rgb(" + f.tint + ")";
+          snowCtx.fill();
+        }
+      }
+
+      snowCtx.globalAlpha = 1;
+      snowFrame = window.requestAnimationFrame(drawSnow);
+    };
+
+    sizeSnow();
+    snowFrame = window.requestAnimationFrame(drawSnow);
+
+    var snowResizeQueued = false;
+    window.addEventListener("resize", function () {
+      if (snowResizeQueued) return;
+      snowResizeQueued = true;
+      window.requestAnimationFrame(function () {
+        snowResizeQueued = false;
+        sizeSnow();
+      });
+    });
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", function (event) {
+        if (event.matches) {
+          if (snowFrame) window.cancelAnimationFrame(snowFrame);
+          snowFrame = 0;
+          snowCtx.clearRect(0, 0, snowWidth, snowHeight);
+        } else if (!snowFrame) {
+          sizeSnow();
+          snowLast = 0;
+          snowFrame = window.requestAnimationFrame(drawSnow);
+        }
+      });
+    }
+  }
+
   /* ---------------- preloader ---------------- */
   var preloader = document.getElementById("preloader");
   if (preloader) {
